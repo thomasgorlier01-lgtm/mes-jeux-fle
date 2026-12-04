@@ -85,7 +85,7 @@ const JEUX = [
         couleur: 'vest',
         bulle1: '🧺',
         bulle2: '✓',
-        url: '../familles-aliments/'
+        url: '../familles-aliments/?v=intrus2'
       }
  ];
 const games=document.getElementById('games'),player=document.getElementById('player'),frame=document.getElementById('frame'),playertitle=document.getElementById('playertitle'),extern=document.getElementById('extern');

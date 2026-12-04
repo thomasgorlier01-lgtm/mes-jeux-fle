@@ -210,4 +210,9 @@ $('next-question').onclick=()=>{currentIndex++;drawRound();};
 $('listen').onclick=()=>{if(!speakPrompt())setFeedback('L’audio n’est pas disponible sur cet appareil. Regarde les images et les mots.');};
 $('replay').onclick=()=>startGame(mode);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSpeaking();});
-setLevel('cp');showScreen('home');
+setLevel('cp');
+if(new URLSearchParams(window.location.search).get('activite')==='intrus'){
+ startGame('intruder');
+}else{
+ showScreen('home');
+}
