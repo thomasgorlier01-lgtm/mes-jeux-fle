@@ -78,7 +78,7 @@ const JEUX = [
       },
       {
         titre: 'Les familles d’aliments',
-        description: 'Découvre sept familles, puis classe 36 aliments en deux jeux à choix cliquables avec cinq cœurs.',
+        description: 'Découvre les sept familles, classe les aliments, remplis le panier et trouve l’intrus.',
         categorie: 'Jeu 8',
         niveau: 'CP / CE1',
         emoji: '🍎',
