@@ -1,4 +1,4 @@
-import {ZONES,newRound,getObject,getObjects,getZone,check,snap,shuffle} from './model.js?v=6';
+import {ZONES,newRound,getObject,getObjects,getZone,check,snap,shuffle} from './model.js?v=7';
 import {createPointerDrag} from './drag.js?v=5';
 const $=id=>document.getElementById(id);
 let rounds=[],index=0,level=1,selected=null,placement=null,solved=false,doors={frigo:false,four:false};
