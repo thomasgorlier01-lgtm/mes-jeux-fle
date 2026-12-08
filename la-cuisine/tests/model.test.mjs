@@ -2,6 +2,26 @@ import test from 'node:test';import assert from 'node:assert/strict';
 import {OBJECTS,ZONES,MISSIONS,newRound,getObjects,check,snap,getZone} from '../model.js';
 test('Tous les objets et toutes les consignes ont une destination valide',()=>{assert.equal(OBJECTS.length,36);assert.equal(getObjects(1).length,20);for(const m of MISSIONS){const z=getZone(m.zone);assert.ok(z,m.id);assert.equal(check(m,{object:m.object,x:z.point[0],y:z.point[1]},{frigo:true,four:true}),'correct',m.id);const choice=snap(...z.point);assert.equal(check(m,{object:m.object,x:choice.point[0],y:choice.point[1]},{frigo:true,four:true}),'correct',m.id);}});
 test('Dix objets distincts par partie, avec des séries variées',()=>{const seen=new Set();for(let i=0;i<30;i++){const r=newRound();assert.equal(r.length,10);assert.equal(new Set(r.map(m=>m.object)).size,10);seen.add(r.map(m=>m.id).join(','));}assert.ok(seen.size>1);});
+test('Prépositions variées : neuf relations, aucune répétition consécutive ni objet repris',()=>{
+ for(const level of [1,2]){
+  const seen=new Set();
+  for(let i=0;i<300;i++){
+   const r=newRound(Math.random,level);
+   const labels=r.map(m=>getZone(m.zone).label);
+   const relation=label=>['derrière','devant','sous','sur','dans','entre','à côté','à gauche','à droite'].find(part=>label.startsWith(part));
+   const relations=labels.map(relation);
+   assert.equal(new Set(relations).size,9,'les neuf types de relations sont représentés');
+   assert.equal(new Set(r.map(m=>m.object)).size,r.length,'un seul placement par objet');
+   for(let j=1;j<r.length;j++)assert.notEqual(relations[j],relations[j-1],'préposition répétée : '+relations[j]);
+   assert.ok(r.some(m=>m.zone==='fenetre'));
+   assert.ok(r.some(m=>m.zone==='plante-four-entre'));
+   assert.ok(r.some(m=>m.zone==='panier-dans'));
+   assert.ok(r.some(m=>m.zone==='panier-devant'));
+   seen.add(r.map(m=>m.id).join(','));
+  }
+  assert.ok(seen.size>20,'les séries changent réellement entre deux parties');
+ }
+});
 test('Restrictions de lieu : évier seulement dans ; four dans, devant ou sur',()=>{assert.deepEqual(ZONES.filter(z=>z.id.startsWith('four-')).map(z=>z.id),['four-dans','four-devant','four-sur']);assert.deepEqual(ZONES.filter(z=>z.label.includes('évier')).map(z=>z.id),['evier']);assert.equal(ZONES.filter(z=>/^frigo-[hb][gd]$/.test(z.id)).length,4);});
 test('Mauvais objet, mauvais lieu et porte fermée sont refusés',()=>{const m=MISSIONS.find(m=>m.zone==='frigo-hg'),p={object:m.object,x:.17,y:.327};assert.equal(check(m,p,{frigo:false}),'closed');assert.equal(check(m,{...p,object:'chat'},{frigo:true}),'incorrect');assert.equal(check(m,{...p,x:.275},{frigo:true}),'incorrect');assert.equal(check(m,null,{frigo:true}),'missing');});
 test('La marge inclut la zone complète, sans confondre gauche et droite du frigo',()=>{const m=MISSIONS.find(m=>m.zone==='frigo-hg');assert.equal(check(m,{object:m.object,x:.135,y:.22},{frigo:true}),'correct');assert.equal(check(m,{object:m.object,x:.28,y:.22},{frigo:true}),'incorrect');});
