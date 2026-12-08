@@ -7,7 +7,7 @@ Faire glisser un objet jusqu’à sa destination, ou sélectionner l’objet pui
 
 Le panier fixe occupe la gauche de la table. Deux zones distinctes permettent de placer un aliment dans son intérieur ou devant. Le fond du panier et sa paroi avant sont deux couches de la même illustration, afin de masquer naturellement le bas de son contenu. La zone « sur la table » se trouve sur la partie droite libre. Aucun meuble n’a été déplacé.
 
-Chaque série comprend un placement derrière la fenêtre (oiseau), entre la plante et le four, devant un élément du mobilier, dans le panier et devant le panier. Les positions du frigo incluent quatre quadrants, sur, devant et à côté. Évier : dans seulement. Four : dans, devant ou sur seulement. Banque totale : 150 consignes.
+Chaque série comprend un placement derrière la fenêtre (oiseau), entre la plante et le four, devant un élément du mobilier, dans le panier et devant le panier. Le générateur répartit désormais neuf relations spatiales (« dans », « sur », « sous », « devant », « derrière », « entre », « à côté », « à gauche », « à droite ») dans chaque partie. Il évite strictement deux consignes successives avec la même relation ; chaque objet est toujours utilisé une seule fois et les zones sont diversifiées. Les positions du frigo incluent quatre quadrants, sur, devant et à côté. Évier : dans seulement. Four : dans, devant ou sur seulement. Banque totale : 150 consignes.
 
 Les zones calent les objets sur une surface, indépendamment de la bonne réponse. Les emplacements sont accessibles au clavier après sélection. Les deux planches de vingt et seize objets sont découpées uniquement à l’affichage. Images originales conservées dans `assets/`.
 
