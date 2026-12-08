@@ -28,8 +28,11 @@ export const FOODS=[
  {id:'jus-orange',group:'boisson',phrase:'un jus d’orange'},
  {id:'jus-pomme',group:'boisson',phrase:'un jus de pomme'}
 ];
+// Eggs are only offered in the student's own order. The recorded menus keep
+// their original food choices and audio recordings unchanged.
+export const ORAL_FOODS=[{id:'oeufs',group:'proteine',phrase:'des œufs'}];
 export const GROUPS=['proteine','feculent','legume','dessert','boisson'];
-export const foodById=id=>FOODS.find(f=>f.id===id);
+export const foodById=id=>FOODS.find(f=>f.id===id)||ORAL_FOODS.find(f=>f.id===id);
 
 // Reuse the existing, validated illustrations from FLE Lab.
-export const foodImage=id=>id==='riz'?'../atelier-repas/assets/riz.webp':(['poire','abricot','cerises','fraise','peche','raisin'].includes(id)?'../marche-fruits/assets/'+id+'.webp':'assets/'+id+'.webp');
+export const foodImage=id=>id==='oeufs'?'../atelier-repas/assets/oeufs.webp':id==='riz'?'../atelier-repas/assets/riz.webp':(['poire','abricot','cerises','fraise','peche','raisin'].includes(id)?'../marche-fruits/assets/'+id+'.webp':'assets/'+id+'.webp');
